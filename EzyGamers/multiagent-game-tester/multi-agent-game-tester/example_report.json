@@ -1,0 +1,25 @@
+{
+  "run_id": "demo-sample",
+  "timestamp": "2025-09-23T12:00:00Z",
+  "summary": {
+    "planned": 24,
+    "executed": 10,
+    "passed": 8,
+    "failed": 2,
+    "reproducibility_rate": 0.9
+  },
+  "tests": [
+    {
+      "id": "TC-001",
+      "title": "Start game and solve easy puzzle",
+      "verdict": "pass",
+      "evidence": {
+        "screenshot": "backend/data/artifacts/TC-001/step-2.png",
+        "dom": "backend/data/artifacts/TC-001/step-2.html",
+        "console": "backend/data/artifacts/TC-001/console.log",
+        "network": "backend/data/artifacts/TC-001/network.json"
+      },
+      "notes": "Puzzle validated, score updated."
+    }
+  ]
+}
