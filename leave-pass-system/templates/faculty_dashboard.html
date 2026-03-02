@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h3>HOD Approval Panel</h3>
+  <table>
+    <tr><th>ID</th><th>Student</th><th>Dept</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr>
+    {% for req in requests %}
+    <tr>
+      <td>{{ req.id }}</td>
+      <td>{{ req.full_name }}</td>
+      <td>{{ req.department }}</td>
+      <td>{{ req.from_date }} to {{ req.to_date }}</td>
+      <td>{{ req.reason }}</td>
+      <td>{{ req.status }}</td>
+      <td>
+        {% if req.status == 'PENDING' %}
+          <form action="{{ url_for('approve_request', request_id=req.id) }}" method="post">
+            <button type="submit">Approve</button>
+          </form>
+        {% else %}
+          Approved
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h3>Apply Leave Request</h3>
+    <form method="post">
+      <label>Reason</label>
+      <textarea name="reason" required></textarea>
+      <label>From Date</label>
+      <input type="date" name="from_date" required>
+      <label>To Date</label>
+      <input type="date" name="to_date" required>
+      <button type="submit">Submit to HOD</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h3>My Leave Requests</h3>
+    <table>
+      <tr><th>ID</th><th>Dates</th><th>Status</th><th>Passes</th></tr>
+      {% for req in requests %}
+      <tr>
+        <td>{{ req.id }}</td>
+        <td>{{ req.from_date }} to {{ req.to_date }}</td>
+        <td>{{ req.status }}</td>
+        <td>
+          {% if req.status == 'APPROVED' %}
+            <a target="_blank" href="{{ url_for('static', filename='qrcodes/out_' ~ req.out_token ~ '.png') }}">Out QR</a> |
+            <a target="_blank" href="{{ url_for('static', filename='qrcodes/in_' ~ req.in_token ~ '.png') }}">Entry QR</a>
+          {% else %}
+            --
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h3>Security QR Verification</h3>
+    <form method="post">
+      <label>Enter scanned QR value (example: out:token)</label>
+      <input name="qr_value" required>
+      <button type="submit">Verify QR</button>
+    </form>
+    {% if message %}<p class="danger-text">{{ message }}</p>{% endif %}
+  </section>
+
+  {% if student_record %}
+  <section class="card">
+    <h3>Student Details ({{ student_record.pass_type }})</h3>
+    {% if student_record.photo_path %}
+      <img src="{{ url_for('static', filename=student_record.photo_path) }}" alt="Student Photo" class="photo">
+    {% endif %}
+    <p><b>Name:</b> {{ student_record.full_name }}</p>
+    <p><b>Department:</b> {{ student_record.department }}</p>
+    <p><b>Leave Window:</b> {{ student_record.from_date }} to {{ student_record.to_date }}</p>
+    <p><b>Leave Request ID:</b> {{ student_record.request_id }}</p>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

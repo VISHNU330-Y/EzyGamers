@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+  <rect width="200" height="200" fill="#e6eefc"/>
+  <circle cx="100" cy="75" r="35" fill="#8aa4d6"/>
+  <rect x="55" y="118" width="90" height="55" rx="24" fill="#8aa4d6"/>
+  <text x="100" y="190" text-anchor="middle" font-size="14" fill="#1b3c73">Aarav Sharma</text>
+</svg>
